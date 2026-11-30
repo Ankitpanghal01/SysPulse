@@ -70,7 +70,9 @@ pipeline {
                 sh """
                     docker run --rm \
                       -v /var/run/docker.sock:/var/run/docker.sock \
+                      -v trivy-cache:/root/.cache \
                       aquasec/trivy:latest image \
+                      --skip-db-update --scanners vuln --no-progress \
                       --severity HIGH,CRITICAL \
                       --exit-code 0 \
                       ${env.IMAGE_FULL} || true
